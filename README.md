@@ -1,6 +1,6 @@
 # A six-colour Schur partition of {1, …, 545}
 
-**Onur Eşer** · Preprint v1 · 12 December 2026 · Not peer reviewed
+**Onur Eşer** · [ORCID](https://orcid.org/0009-0006-1294-8677) · Preprint v1 · 12 December 2026 · Not peer reviewed
 
 [Read and verify online](https://hephaestus-zero.github.io/schur-545/) · [Türkçe özet ve doğrulama](https://hephaestus-zero.github.io/schur-545/tr/)
 
