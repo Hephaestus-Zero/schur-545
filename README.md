@@ -2,6 +2,8 @@
 
 **Onur Eşer** · Preprint v1 · 12 December 2026 · Not peer reviewed
 
+[Read and verify online](https://hephaestus-zero.github.io/schur-545/) · [Türkçe özet ve doğrulama](https://hephaestus-zero.github.io/schur-545/tr/)
+
 [Read the paper](Schur545-v1.pdf) · [Download the PDF](https://github.com/Hephaestus-Zero/schur-545/releases/download/v1/Schur545-v1.pdf) · [Get the LaTeX and verification files](https://github.com/Hephaestus-Zero/schur-545/releases/download/v1/Schur545-v1-source.zip) · [Reproduce the results](anc/README.md)
 
 Colour the integers 1 through 545 with six colours so that no two integers of the same colour have a sum of that colour. This includes adding a number to itself. The [545 digits](anc/S6-545.txt) give such a colouring and prove **S(6) ≥ 545**, improving [McKenna's lower bound of 538](https://doi.org/10.5281/zenodo.23937655) by seven.

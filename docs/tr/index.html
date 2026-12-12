@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İlk 545 tamsayının altı renkli Schur boyaması · Onur Eşer</title>
+<meta name="description" content="Onur Eşer · S(6) ≥ 545 ve R₆(3) ≥ 547. Ön baskıyı oku ve 74.256 çiftin tamamını tarayıcıda denetle.">
+<meta name="author" content="Onur Eşer">
+<link rel="canonical" href="https://hephaestus-zero.github.io/schur-545/tr/">
+<link rel="alternate" hreflang="en" href="https://hephaestus-zero.github.io/schur-545/">
+<link rel="alternate" hreflang="tr" href="https://hephaestus-zero.github.io/schur-545/tr/">
+<link rel="alternate" hreflang="x-default" href="https://hephaestus-zero.github.io/schur-545/">
+<link rel="icon" href="../assets/six.svg">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hephaestus-zero.github.io/schur-545/tr/">
+<meta property="og:title" content="İlk 545 tamsayının altı renkli Schur boyaması">
+<meta property="og:description" content="Onur Eşer · S(6) ≥ 545 ve R₆(3) ≥ 547. Ön baskıyı oku ve 74.256 çiftin tamamını tarayıcıda denetle.">
+<meta property="og:image" content="https://hephaestus-zero.github.io/schur-545/assets/schur-545-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Onur Eşer · S(6) ≥ 545 ve R₆(3) ≥ 547. Ön baskıyı oku ve 74.256 çiftin tamamını tarayıcıda denetle.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/paper.css">
+<script defer src="../assets/check.js"></script>
+</head>
+<body>
+<header class="bar"><div class="brand"><img src="../assets/six.svg" width="34" height="28" alt="">Toplamsal kombinatorik</div>
+<nav aria-label="Dil"><a lang="en" href="../">English</a><a lang="tr" href="../tr/" aria-current="page">Türkçe</a></nav></header>
+<main>
+<article>
+<h1>Altı renkli Schur boyaması <span>{1, …, 545}</span></h1>
+<div class="byline"><strong>Onur Eşer</strong><time datetime="2026-12-12">12 Aralık 2026</time><span>Ön baskı v1 · Henüz hakem onayı yok</span></div>
+<div class="intro"><div class="abstract"><h2>Özet</h2><p>1’den 545’e kadar olan tamsayıları altı toplamsız kümeye ayırıyoruz. Böylece McKenna’nın 538 alt sınırını yedi artırarak S(6) ≥ 545 sonucunu elde ediyoruz. Bu boyamada ayna simetrisini yalnızca üç konum çifti bozuyor. 539 terimli boyamalar arasında tek bir sayının rengini değiştirerek birbirine geçilebilen bir aile tanımlıyoruz. Bu ailenin her üyesi, aynı iki son ekten biriyle 545’e uzatılabiliyor. 546 terimli geçerli bir boyama varsa, ailenin her üyesinden ilk 539 konumun en az 50’sinde ayrılmak zorunda. Aynı yapım, R₆(3) ≥ 547 sonucunu ve Schur ile zayıf Schur sayıları için sekiz ek alt sınırı veriyor.</p></div>
+<aside>
+<a href="../Schur545-v1.pdf" class="pdf">Makaleyi oku <span>PDF ↗</span></a>
+<a href="https://github.com/Hephaestus-Zero/schur-545/releases/download/v1/Schur545-v1-source.zip">Kanıtlar ve kaynak dosyaları <span>ZIP ↓</span></a>
+<a href="#cite">Kaynak göster <span>↓</span></a>
+</aside></div>
+<section class="experiment" id="partition">
+<div class="figurehead"><h2>Altı renkli boyama</h2><output id="at" for="point">c(182) = 5</output></div>
+<p>Her çizgi bir sayının rengini gösteriyor. Sayıyı seçmek için şeritte ilerle.</p>
+<div class="ruler">
+<svg id="strip" viewBox="0 0 545 50" preserveAspectRatio="none" aria-hidden="true" shape-rendering="crispEdges"><path fill="#00746C" d="M2 0h1v50h-1zM4 0h1v50h-1zM6 0h1v50h-1zM8 0h1v50h-1zM12 0h1v50h-1zM20 0h1v50h-1zM22 0h1v50h-1zM24 0h1v50h-1zM26 0h1v50h-1zM30 0h1v50h-1zM36 0h1v50h-1zM42 0h1v50h-1zM60 0h1v50h-1zM71 0h1v50h-1zM89 0h1v50h-1zM99 0h1v50h-1zM101 0h1v50h-1zM105 0h1v50h-1zM107 0h1v50h-1zM115 0h1v50h-1zM117 0h1v50h-1zM119 0h1v50h-1zM123 0h1v50h-1zM131 0h1v50h-1zM133 0h1v50h-1zM135 0h1v50h-1zM137 0h1v50h-1zM139 0h1v50h-1zM141 0h1v50h-1zM147 0h1v50h-1zM149 0h1v50h-1zM151 0h1v50h-1zM153 0h1v50h-1zM155 0h1v50h-1zM157 0h1v50h-1zM159 0h1v50h-1zM167 0h1v50h-1zM169 0h1v50h-1zM175 0h1v50h-1zM185 0h1v50h-1zM224 0h1v50h-1zM226 0h1v50h-1zM232 0h1v50h-1zM234 0h1v50h-1zM244 0h1v50h-1zM250 0h1v50h-1zM252 0h1v50h-1zM258 0h1v50h-1zM260 0h1v50h-1zM262 0h1v50h-1zM264 0h1v50h-1zM266 0h1v50h-1zM268 0h1v50h-1zM276 0h1v50h-1zM278 0h1v50h-1zM280 0h1v50h-1zM282 0h1v50h-1zM284 0h1v50h-1zM286 0h1v50h-1zM292 0h1v50h-1zM294 0h1v50h-1zM300 0h1v50h-1zM310 0h1v50h-1zM312 0h1v50h-1zM318 0h1v50h-1zM359 0h1v50h-1zM363 0h1v50h-1zM369 0h1v50h-1zM375 0h1v50h-1zM377 0h1v50h-1zM385 0h1v50h-1zM387 0h1v50h-1zM389 0h1v50h-1zM391 0h1v50h-1zM393 0h1v50h-1zM395 0h1v50h-1zM397 0h1v50h-1zM403 0h1v50h-1zM405 0h1v50h-1zM407 0h1v50h-1zM409 0h1v50h-1zM411 0h1v50h-1zM413 0h1v50h-1zM421 0h1v50h-1zM425 0h1v50h-1zM427 0h1v50h-1zM429 0h1v50h-1zM437 0h1v50h-1zM439 0h1v50h-1zM443 0h1v50h-1zM445 0h1v50h-1zM455 0h1v50h-1zM473 0h1v50h-1zM484 0h1v50h-1zM502 0h1v50h-1zM508 0h1v50h-1zM514 0h1v50h-1zM518 0h1v50h-1zM520 0h1v50h-1zM522 0h1v50h-1zM524 0h1v50h-1zM532 0h1v50h-1zM536 0h1v50h-1zM538 0h1v50h-1zM540 0h1v50h-1zM542 0h1v50h-1zM544 0h1v50h-1z"/><path fill="#D97B21" d="M1 0h1v50h-1zM10 0h1v50h-1zM13 0h1v50h-1zM28 0h1v50h-1zM33 0h1v50h-1zM37 0h1v50h-1zM45 0h1v50h-1zM46 0h1v50h-1zM58 0h1v50h-1zM63 0h1v50h-1zM76 0h1v50h-1zM81 0h1v50h-1zM85 0h1v50h-1zM94 0h1v50h-1zM98 0h1v50h-1zM103 0h1v50h-1zM106 0h1v50h-1zM121 0h1v50h-1zM124 0h1v50h-1zM130 0h1v50h-1zM142 0h1v50h-1zM148 0h1v50h-1zM154 0h1v50h-1zM160 0h1v50h-1zM166 0h1v50h-1zM172 0h1v50h-1zM173 0h1v50h-1zM178 0h1v50h-1zM190 0h1v50h-1zM191 0h1v50h-1zM196 0h1v50h-1zM209 0h1v50h-1zM214 0h1v50h-1zM215 0h1v50h-1zM227 0h1v50h-1zM233 0h1v50h-1zM239 0h1v50h-1zM251 0h1v50h-1zM257 0h1v50h-1zM269 0h1v50h-1zM275 0h1v50h-1zM287 0h1v50h-1zM293 0h1v50h-1zM305 0h1v50h-1zM311 0h1v50h-1zM317 0h1v50h-1zM329 0h1v50h-1zM330 0h1v50h-1zM335 0h1v50h-1zM348 0h1v50h-1zM353 0h1v50h-1zM354 0h1v50h-1zM366 0h1v50h-1zM371 0h1v50h-1zM372 0h1v50h-1zM378 0h1v50h-1zM384 0h1v50h-1zM390 0h1v50h-1zM396 0h1v50h-1zM402 0h1v50h-1zM414 0h1v50h-1zM420 0h1v50h-1zM423 0h1v50h-1zM438 0h1v50h-1zM441 0h1v50h-1zM446 0h1v50h-1zM450 0h1v50h-1zM459 0h1v50h-1zM463 0h1v50h-1zM468 0h1v50h-1zM481 0h1v50h-1zM486 0h1v50h-1zM498 0h1v50h-1zM499 0h1v50h-1zM507 0h1v50h-1zM511 0h1v50h-1zM516 0h1v50h-1zM531 0h1v50h-1zM534 0h1v50h-1zM543 0h1v50h-1z"/><path fill="#315DA6" d="M15 0h1v50h-1zM17 0h1v50h-1zM19 0h1v50h-1zM40 0h1v50h-1zM44 0h1v50h-1zM47 0h1v50h-1zM51 0h1v50h-1zM53 0h1v50h-1zM55 0h1v50h-1zM74 0h1v50h-1zM78 0h1v50h-1zM80 0h1v50h-1zM87 0h1v50h-1zM91 0h1v50h-1zM97 0h1v50h-1zM108 0h1v50h-1zM112 0h1v50h-1zM114 0h1v50h-1zM116 0h1v50h-1zM146 0h1v50h-1zM158 0h1v50h-1zM180 0h1v50h-1zM192 0h1v50h-1zM207 0h1v50h-1zM218 0h1v50h-1zM219 0h1v50h-1zM230 0h1v50h-1zM241 0h1v50h-1zM242 0h1v50h-1zM253 0h1v50h-1zM265 0h1v50h-1zM279 0h1v50h-1zM291 0h1v50h-1zM302 0h1v50h-1zM303 0h1v50h-1zM314 0h1v50h-1zM325 0h1v50h-1zM326 0h1v50h-1zM337 0h1v50h-1zM352 0h1v50h-1zM364 0h1v50h-1zM386 0h1v50h-1zM398 0h1v50h-1zM428 0h1v50h-1zM430 0h1v50h-1zM432 0h1v50h-1zM436 0h1v50h-1zM447 0h1v50h-1zM453 0h1v50h-1zM457 0h1v50h-1zM464 0h1v50h-1zM466 0h1v50h-1zM470 0h1v50h-1zM489 0h1v50h-1zM491 0h1v50h-1zM493 0h1v50h-1zM497 0h1v50h-1zM500 0h1v50h-1zM504 0h1v50h-1zM525 0h1v50h-1zM527 0h1v50h-1zM529 0h1v50h-1z"/><path fill="#AD3D48" d="M5 0h1v50h-1zM31 0h1v50h-1zM43 0h1v50h-1zM54 0h1v50h-1zM61 0h1v50h-1zM65 0h1v50h-1zM77 0h1v50h-1zM79 0h1v50h-1zM88 0h1v50h-1zM92 0h1v50h-1zM95 0h1v50h-1zM104 0h1v50h-1zM113 0h1v50h-1zM122 0h1v50h-1zM126 0h1v50h-1zM138 0h1v50h-1zM140 0h1v50h-1zM156 0h1v50h-1zM164 0h1v50h-1zM165 0h1v50h-1zM174 0h1v50h-1zM176 0h1v50h-1zM183 0h1v50h-1zM187 0h1v50h-1zM194 0h1v50h-1zM198 0h1v50h-1zM199 0h1v50h-1zM201 0h1v50h-1zM210 0h1v50h-1zM212 0h1v50h-1zM217 0h1v50h-1zM221 0h1v50h-1zM225 0h1v50h-1zM228 0h1v50h-1zM235 0h1v50h-1zM237 0h1v50h-1zM246 0h1v50h-1zM248 0h1v50h-1zM255 0h1v50h-1zM259 0h1v50h-1zM271 0h1v50h-1zM273 0h1v50h-1zM285 0h1v50h-1zM289 0h1v50h-1zM296 0h1v50h-1zM298 0h1v50h-1zM307 0h1v50h-1zM309 0h1v50h-1zM316 0h1v50h-1zM319 0h1v50h-1zM320 0h1v50h-1zM323 0h1v50h-1zM327 0h1v50h-1zM332 0h1v50h-1zM334 0h1v50h-1zM343 0h1v50h-1zM345 0h1v50h-1zM346 0h1v50h-1zM350 0h1v50h-1zM357 0h1v50h-1zM361 0h1v50h-1zM368 0h1v50h-1zM370 0h1v50h-1zM379 0h1v50h-1zM380 0h1v50h-1zM388 0h1v50h-1zM404 0h1v50h-1zM406 0h1v50h-1zM418 0h1v50h-1zM422 0h1v50h-1zM431 0h1v50h-1zM440 0h1v50h-1zM449 0h1v50h-1zM452 0h1v50h-1zM456 0h1v50h-1zM465 0h1v50h-1zM467 0h1v50h-1zM479 0h1v50h-1zM483 0h1v50h-1zM490 0h1v50h-1zM501 0h1v50h-1zM513 0h1v50h-1zM539 0h1v50h-1z"/><path fill="#755697" d="M3 0h1v50h-1zM11 0h1v50h-1zM29 0h1v50h-1zM35 0h1v50h-1zM38 0h1v50h-1zM48 0h1v50h-1zM49 0h1v50h-1zM56 0h1v50h-1zM62 0h1v50h-1zM64 0h1v50h-1zM67 0h1v50h-1zM69 0h1v50h-1zM72 0h1v50h-1zM83 0h1v50h-1zM90 0h1v50h-1zM96 0h1v50h-1zM110 0h1v50h-1zM128 0h1v50h-1zM144 0h1v50h-1zM162 0h1v50h-1zM171 0h1v50h-1zM182 0h1v50h-1zM189 0h1v50h-1zM200 0h1v50h-1zM203 0h1v50h-1zM205 0h1v50h-1zM206 0h1v50h-1zM208 0h1v50h-1zM216 0h1v50h-1zM223 0h1v50h-1zM243 0h1v50h-1zM261 0h1v50h-1zM267 0h1v50h-1zM277 0h1v50h-1zM283 0h1v50h-1zM301 0h1v50h-1zM321 0h1v50h-1zM328 0h1v50h-1zM336 0h1v50h-1zM338 0h1v50h-1zM339 0h1v50h-1zM341 0h1v50h-1zM344 0h1v50h-1zM355 0h1v50h-1zM362 0h1v50h-1zM373 0h1v50h-1zM382 0h1v50h-1zM400 0h1v50h-1zM416 0h1v50h-1zM434 0h1v50h-1zM448 0h1v50h-1zM454 0h1v50h-1zM461 0h1v50h-1zM472 0h1v50h-1zM475 0h1v50h-1zM477 0h1v50h-1zM480 0h1v50h-1zM482 0h1v50h-1zM488 0h1v50h-1zM495 0h1v50h-1zM496 0h1v50h-1zM506 0h1v50h-1zM509 0h1v50h-1zM515 0h1v50h-1zM533 0h1v50h-1zM541 0h1v50h-1z"/><path fill="#76A38A" d="M0 0h1v50h-1zM7 0h1v50h-1zM9 0h1v50h-1zM14 0h1v50h-1zM16 0h1v50h-1zM18 0h1v50h-1zM21 0h1v50h-1zM23 0h1v50h-1zM25 0h1v50h-1zM27 0h1v50h-1zM32 0h1v50h-1zM34 0h1v50h-1zM39 0h1v50h-1zM41 0h1v50h-1zM50 0h1v50h-1zM52 0h1v50h-1zM57 0h1v50h-1zM59 0h1v50h-1zM66 0h1v50h-1zM68 0h1v50h-1zM70 0h1v50h-1zM73 0h1v50h-1zM75 0h1v50h-1zM82 0h1v50h-1zM84 0h1v50h-1zM86 0h1v50h-1zM93 0h1v50h-1zM100 0h1v50h-1zM102 0h1v50h-1zM109 0h1v50h-1zM111 0h1v50h-1zM118 0h1v50h-1zM120 0h1v50h-1zM125 0h1v50h-1zM127 0h1v50h-1zM129 0h1v50h-1zM132 0h1v50h-1zM134 0h1v50h-1zM136 0h1v50h-1zM143 0h1v50h-1zM145 0h1v50h-1zM150 0h1v50h-1zM152 0h1v50h-1zM161 0h1v50h-1zM163 0h1v50h-1zM168 0h1v50h-1zM170 0h1v50h-1zM177 0h1v50h-1zM179 0h1v50h-1zM181 0h1v50h-1zM184 0h1v50h-1zM186 0h1v50h-1zM188 0h1v50h-1zM193 0h1v50h-1zM195 0h1v50h-1zM197 0h1v50h-1zM202 0h1v50h-1zM204 0h1v50h-1zM211 0h1v50h-1zM213 0h1v50h-1zM220 0h1v50h-1zM222 0h1v50h-1zM229 0h1v50h-1zM231 0h1v50h-1zM236 0h1v50h-1zM238 0h1v50h-1zM240 0h1v50h-1zM245 0h1v50h-1zM247 0h1v50h-1zM249 0h1v50h-1zM254 0h1v50h-1zM256 0h1v50h-1zM263 0h1v50h-1zM270 0h1v50h-1zM272 0h1v50h-1zM274 0h1v50h-1zM281 0h1v50h-1zM288 0h1v50h-1zM290 0h1v50h-1zM295 0h1v50h-1zM297 0h1v50h-1zM299 0h1v50h-1zM304 0h1v50h-1zM306 0h1v50h-1zM308 0h1v50h-1zM313 0h1v50h-1zM315 0h1v50h-1zM322 0h1v50h-1zM324 0h1v50h-1zM331 0h1v50h-1zM333 0h1v50h-1zM340 0h1v50h-1zM342 0h1v50h-1zM347 0h1v50h-1zM349 0h1v50h-1zM351 0h1v50h-1zM356 0h1v50h-1zM358 0h1v50h-1zM360 0h1v50h-1zM365 0h1v50h-1zM367 0h1v50h-1zM374 0h1v50h-1zM376 0h1v50h-1zM381 0h1v50h-1zM383 0h1v50h-1zM392 0h1v50h-1zM394 0h1v50h-1zM399 0h1v50h-1zM401 0h1v50h-1zM408 0h1v50h-1zM410 0h1v50h-1zM412 0h1v50h-1zM415 0h1v50h-1zM417 0h1v50h-1zM419 0h1v50h-1zM424 0h1v50h-1zM426 0h1v50h-1zM433 0h1v50h-1zM435 0h1v50h-1zM442 0h1v50h-1zM444 0h1v50h-1zM451 0h1v50h-1zM458 0h1v50h-1zM460 0h1v50h-1zM462 0h1v50h-1zM469 0h1v50h-1zM471 0h1v50h-1zM474 0h1v50h-1zM476 0h1v50h-1zM478 0h1v50h-1zM485 0h1v50h-1zM487 0h1v50h-1zM492 0h1v50h-1zM494 0h1v50h-1zM503 0h1v50h-1zM505 0h1v50h-1zM510 0h1v50h-1zM512 0h1v50h-1zM517 0h1v50h-1zM519 0h1v50h-1zM521 0h1v50h-1zM523 0h1v50h-1zM526 0h1v50h-1zM528 0h1v50h-1zM530 0h1v50h-1zM535 0h1v50h-1zM537 0h1v50h-1z"/></svg>
+<div id="mark" aria-hidden="true"></div>
+<input id="point" type="range" min="1" max="545" value="182" step="1" aria-label="Sayı">
+</div>
+<div class="axis" aria-hidden="true"><span>1</span><span>137</span><span>273</span><span>409</span><span>545</span></div>
+<ul class="legend"><li><i style="background:#00746C"></i><b>0</b> <span>(107)</span></li><li><i style="background:#D97B21"></i><b>1</b> <span>(80)</span></li><li><i style="background:#315DA6"></i><b>2</b> <span>(62)</span></li><li><i style="background:#AD3D48"></i><b>3</b> <span>(83)</span></li><li><i style="background:#755697"></i><b>4</b> <span>(66)</span></li><li><i style="background:#76A38A"></i><b>5</b> <span>(147)</span></li></ul>
+</section>
+<section class="check" id="verify">
+<div><h2>Tüm toplamları denetle</h2>
+<p>1 ≤ x ≤ y ve x + y ≤ 545 olan her çift için x, y ve x + y’nin üçünün birden aynı renkte olmaması gerekiyor. x = y durumları da denetime dahil. Hesaplama cihazında çalışır.</p>
+<button id="run" hidden>Boyamayı doğrula <span aria-hidden="true">→</span></button>
+<output id="outcome" role="status" aria-live="polite"></output>
+<noscript>PDF’nin 6. sayfasındaki Python denetimini kullanabilirsin.</noscript></div>
+<details><summary>545 basamak</summary>
+<pre id="word">51040305051401525252050505051403515401452503211244
+52523245150341435454504525132321545152304235134210
+50513010254523202050513015354510505050303015452010
+50501030201545331050541130351525435053541125351533
+43545442413535114322535403013525010353515224053535
+01025351030405020401535351040205040301535201053535
+04225153530105253103345352234115353142445453433515
+35211453505340251530311450501335451020301050501025
+45103030505050154535103150502023254520103150501243
+15324032515451232315254054545341430515423252544211
+230525410451530415050505025252510415050304010</pre><a href="../S6-545.txt" download>Diziyi indir ↓</a>
+</details>
+</section>
+<section class="results">
+<h2>Toplamlardan üçgenlere</h2>
+<p>546 köşeye 0’dan 545’e kadar numara ver. Her kenarı, uçlarındaki sayıların mutlak farkının rengine boya. Her üçgende kısa iki kenarın uzunlukları toplamı en uzun kenara eşittir. Üç kenar aynı renk olsaydı toplamsızlık koşulu bozulurdu. Böylece R₆(3) ≥ 547 elde edilir.</p>
+<p>Bu yapım bir alt sınır kanıtlıyor. Altı rengin 546 tamsayıya yetip yetmeyeceği hâlâ açık. İkinci teoremdeki 50 konumluk uzaklık, makalede incelenen boyama ailesiyle sınırlı.</p>
+<a href="https://github.com/Hephaestus-Zero/schur-545/blob/v1/anc/K546-six-colors.g6">graph6 verilerini incele ↗</a>
+</section>
+<section id="cite"><h2>Kaynak gösterimi</h2>
+<p lang="en">Onur Eşer (2026). <cite>A six-colour Schur partition of {1, …, 545}</cite>. <a href="https://github.com/Hephaestus-Zero/schur-545/releases/tag/v1">Preprint, version 1</a>.</p>
+<div class="links"><a href="../schur545.bib" download>BibTeX ↓</a><a href="../schur545.ris" download>RIS ↓</a><a href="https://github.com/Hephaestus-Zero/schur-545/tree/v1/anc">Doğrulama kodu ↗</a></div>
+</section>
+<section class="provenance"><h2>Araştırma notları</h2>
+<p>Aramayı Onur Eşer başlattı. Boyamayı bir OpenAI Codex ajanı buldu. Yapay zekâ ajanları kanıtlara, koda, doğrulamaya, metne ve şekillere de katkıda bulundu. Yöntem, makalenin 1.1 bölümünde açıklanıyor.</p>
+<p>On alt sınır bağımsız denetim için gönderildi. <a href="https://github.com/daniel-munro/leaps-in-bounds/pull/488">Leaps in Bounds ↗</a> · <a href="https://github.com/Lachy-Dauth/ramsey-atlas/pull/1">Ramsey Atlas ↗</a> (Ramsey alt sınırı)</p></section>
+</article></main>
+<footer><span>Onur Eşer · 2026</span><a href="https://github.com/Hephaestus-Zero/schur-545">GitHub ↗</a></footer>
+</body>
+</html>
