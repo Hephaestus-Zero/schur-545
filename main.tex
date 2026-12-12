@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{upquote}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage[unicode,colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{142B3C}
+\definecolor{accent}{HTML}{00655F}
+\definecolor{muted}{HTML}{4A6372}
+\definecolor{rulegray}{HTML}{B9CECD}
+\definecolor{pale}{HTML}{F0F6F5}
+\definecolor{rust}{HTML}{A33C1C}
+\hypersetup{pdftitle={A six-colour Schur partition of the first 545 positive integers},pdfauthor={Onur E\c{s}er},pdfsubject={Schur numbers and multicolour triangle Ramsey numbers},linkcolor=accent,urlcolor=accent,citecolor=accent}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}ONUR E\c{S}ER}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}A SIX-COLOUR SCHUR PARTITION}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Preprint v1\enspace $\cdot$\enspace Not peer reviewed\enspace $\cdot$\enspace 12 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height 0.55pt\hfill}}
+\renewcommand{\footrulewidth}{0.45pt}
+\renewcommand{\footrule}{{\color{rulegray}\hrule width\headwidth height\footrulewidth\vskip 6pt}}
+\fancypagestyle{opening}{\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}ADDITIVE COMBINATORICS}\fancyhead[R]{\sffamily\footnotesize\color{muted}12 DECEMBER 2026}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.4pt}
+\linespread{1.045}
+\newsavebox{\program}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\raggedbottom
+\newcommand{\scal}[1]{{\color{accent}\sffamily\bfseries\footnotesize #1}}
+\newcommand{\heading}[2]{\par\addvspace{6pt}\pdfbookmark[1]{#2}{s#1}{\color{accent}\sffamily\bfseries\large #1\enspace #2}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\figcap}[2]{\par{\small\color{muted}\textsf{\textbf{\color{accent}#1}}\enspace #2\par}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\WS}{\mathrm{WS}}
+\newcommand{\adm}{\mathcal{C}}
+\newcommand{\trow}[2]{{\sffamily\footnotesize\color{muted}#1}&\texttt{#2}\\}
+\newcommand{\paper}[2]{\href{#2}{#1}}
+\begin{document}
+\color{ink}
+\thispagestyle{opening}
+{\fontsize{21.3}{26}\selectfont\bfseries A six-colour Schur partition of \(\boldsymbol{\{1,\ldots,545\}}\)\par}
+\vspace{5pt}
+{\large Onur E\c{s}er\par}
+\vspace{6pt}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small
+\scal{ABSTRACT}\quad
+We partition the first 545 positive integers into six sum-free sets. This gives
+\mbox{\(S(6)\geq545\)}, improving McKenna's lower bound of 538 by seven. Only three pairs
+of positions break reflection symmetry in this partition. We give two six-digit suffixes that extend
+every member of a connected family of six-colour Schur partitions from length 539 to 545. Any six-colour
+Schur partition of length 546 would differ from each member in at least 50 of
+the first 539 positions. The construction also gives \mbox{\(R_6(3)\geq547\)} and eight further
+lower bounds for Schur and weak Schur numbers.}}
+\endgroup
+{\small\textit{Keywords.} Sum-free sets, Schur numbers, Ramsey numbers, computer-assisted proof.\par}
+\heading{1}{Introduction}
+Colour the positive integers in order, without ever giving \(x\), \(y\) and \(x+y\) the same
+colour. Equal summands count. With two colours, the classes \(\{1,4\}\) and \(\{2,3\}\)
+work up to 4. To see why 5 is impossible, give 1 the first colour. Then 2 must have
+the second colour and 4 the first. Now 3 must have the second colour because
+\(1+3=4\). The two sums \(1+4=2+3=5\) rule out both colours for 5.
+
+Write \([n]=\{1,\ldots,n\}\). A set is \emph{sum-free} if it contains no \(x,y,x+y\).
+The Schur number \(S(k)\) is the largest \(n\) for which \([n]\) can be partitioned
+into \(k\) sum-free sets. Heule~\cite{heule} proved \(S(5)=160\). For six colours,
+Fredricksen and Sweet~\cite{fs} obtained a lower bound of 536 in 2000.
+Chen, Zhu and Long~\cite{czl} raised this to 537, and McKenna~\cite{mck} reached 538.
+
+\lead{Why 545?}Reflection nearly halves the number of choices in a search for
+a partition. At length 545 it also forces a contradiction. The positions 182
+and 364 are reflections of each other, but \(182+182=364\). We show how two
+changes to a reflected word overcome the obstruction. A third, optional change
+gives the partition in Table~1.
+
+The next question is how far this construction is from reaching 546.
+Section~4 identifies a whole family with two common extensions to 545. Reaching
+546 would require changing at least 50 of the first 539 entries of \emph{every}
+member of that family. This leaves the exact value of \(S(6)\) open.
+Section~5 transfers the construction to multicolour Ramsey theory and to larger
+Schur problems.
+
+\heading{1.1}{Methodology}
+Onur E\c{s}er initiated the search for a better six-colour bound and
+requested independent verification of the ten resulting bounds. The search
+was conducted with OpenAI Codex. The GPT-6.3-Astra run found the partition in
+Table~1 by repairing a partially reflected colouring. Codex agents developed
+the search and verification programs, including the single-square check, derived the local obstruction in Theorem~2,
+applied the published constructions in Section~5 and wrote the Lean proofs.
+They also searched the literature, prepared the references, drafted the text
+and figures, and checked the arguments and computations.
+
+The 545 digits and five templates suffice to reproduce the ten bounds.
+Python checks the finite
+calculations in Sections~2--5. Lean~4.36.0 verifies Theorem~1 and both corollaries.
+Theorem~2 uses a separate finite enumeration. The
+\href{https://github.com/Hephaestus-Zero/schur-545/tree/v1/anc}{versioned supplement}
+contains the data, programs and formal proofs. No search hardware is required
+to check them.
+
+\newpage
+\heading{2}{The partition}
+For \(1\leq i\leq545\), let \(c(i)\) be the digit at position \(i\) in Table~1.
+The labels \(0,\ldots,5\) denote the six colours.
+
+\lead{Theorem 1.}The six colour classes in Table~1 are sum-free. Hence
+{\color{accent}\(\boldsymbol{S(6)\geq545}\)}.
+
+\figcap{Table 1.}{The digit at position \(i\) is \(c(i)\). The left column gives the first position of each row. Read only the digit groups, in order, ignoring spaces.}
+\begin{center}
+\setlength{\tabcolsep}{8pt}
+\large\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r@{\hskip 14pt}l@{}}
+\toprule
+\trow{1}{5104030505 1401525252 0505050514 0351540145 2503211244}
+\trow{51}{5252324515 0341435454 5045251323 2154515230 4235134210}
+\trow{101}{5051301025 4523202050 5130153545 1050505030 3015452010}
+\trow{151}{5050103020 1545331050 5411303515 2543505354 1125351533}
+\trow{201}{4354544241 3535114322 5354030135 2501035351 5224053535}
+\trow{251}{0102535103 0405020401 5353510402 0504030153 5201053535}
+\trow{301}{0422515353 0105253103 3453522341 1535314244 5453433515}
+\trow{351}{3521145350 5340251530 3114505013 3545102030 1050501025}
+\trow{401}{4510303050 5050154535 1031505020 2325452010 3150501243}
+\trow{451}{1532403251 5451232315 2540545453 4143051542 3252544211}
+\trow{501}{2305254104 5153041505 0505025252 5104150503 04010}
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-5pt}
+\includegraphics[width=\linewidth]{colours.pdf}
+\figcap{Colour classes.}{The strip shows the digits in order. Each label gives the colour and the number of times it occurs.}
+\smallskip
+
+\emph{Proof.} The six classes in Table~1 partition \([545]\).
+For each possible sum \(z\) from 2 through 545, compare \(c(z)\) with \(c(x)\) and \(c(z-x)\)
+for \(1\leq x\leq\lfloor z/2\rfloor\). The number of comparisons is
+\[
+  \sum_{z=2}^{545}\lfloor z/2\rfloor
+     =2\sum_{j=1}^{272}j=74\,256.
+\]
+No comparison yields three equal digits. The loop in Section~6 checks each unordered
+pair once, including all 272 doubles.\hfill\(\square\)
+
+\lead{A check with one integer square.}Assign the six colours the tags
+\(0,1,3,4,9,10\), respectively. Their ternary digits are all 0 or 1. For three such tags,
+\(a+b=2d\) holds exactly when \(a=b=d\). Indeed, there are no carries in base 3,
+and two different tags would give a digit 1 in the sum.
+
+Let \(a_i\) be the tag at position \(i\) and set
+\[
+                 P=\sum_{i=1}^{545}1024^{21i+a_i}.
+\]
+In \(P^2\), the base-1024 digit at exponent \(21z+2a_z\) counts the ordered
+monochromatic pairs summing to \(z\). The tag sum lies between 0 and 20,
+so distinct sums occupy disjoint blocks. Each sum has at most 545 ordered
+representations, so no coefficient carries. All 545 target digits vanish, as
+checked in \code{Square545.py}.
+
+\newpage
+\heading{3}{Breaking reflection symmetry}
+Reflection about 273 would identify \(i\) with \(546-i\). Perfect symmetry is impossible.
+In fact, \(182+182=364\) forces \(c(182)\ne c(364)\). The same obstruction applies to
+any reflection \(i\mapsto 3m-i\) on \([3m-1]\), since \(m+m=2m\).
+
+For the word in Table~1, just three of the 272 nontrivial reflection pairs disagree.
+Two of these disagreements suffice to obtain a valid colouring.
+\par\smallskip
+\includegraphics[width=\linewidth]{reflection.pdf}
+\figcap{Figure 1.}{The two strips show \(c(i)\) and \(c(546-i)\), for \(1\leq i\leq272\).
+The insets give the actual digits near each mismatch. The fixed point \(273\) is omitted.}
+\medskip
+
+\lead{A reconstruction from 273 digits.}Set \(r(i)=c(\min(i,546-i))\).
+Enumerating the triples of \(r\) gives exactly one violation. The following changes
+are cumulative, with each row listing all violations remaining at that stage.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Operation & Change of colour & Monochromatic sums\\
+\midrule
+Reflect the first half & None & \(182+182=364\)\\
+Change position 364 & \(5\to 0\) & \(43+321=364\)\\
+Change position 321 & \(0\to 3\) & None\\
+Change position 545 & \(5\to 0\) & None\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The last change selects the word in Table~1. Omitting it gives a second partition
+in which only \((182,364)\) and \((225,321)\) break reflection symmetry.
+
+\lead{How the word was found.}The search first left positions 182 and 364 blank and
+imposed reflection elsewhere. It used modular colour lists, specified in the supplement.
+Write \(p\) for the partial word.
+After reindexing to \(p(305i\bmod546)\), the search repaired the lower half and
+completed the upper half separately. The net changes on \([273]\) were
+\[
+\begin{array}{c|rrrrrr}
+ i &78&92&139&160&170&182\\
+ \text{before}&5&5&5&5&2&\text{blank}\\
+ \text{after}&3&2&3&0&0&5
+\end{array}
+\]
+Since \(305\cdot401\equiv 1\pmod{546}\), one can recover the precursor by reversing
+these changes, reflecting, and applying the inverse permutation. The successful prefix of length 539 could
+be extended by either \(\mathtt{304010}\) or \(\mathtt{304015}\).
+
+Here is the constraint used in that final search. For a lower class \(A\subseteq[273]\),
+a high position \(h>273\) may join it only if \(h\notin A+A\). Two high positions
+\(h<h'\) in this class also require \(h'-h\notin A\). These conditions suffice once
+the lower classes are sum-free. Indeed, two high summands have sum greater than 545,
+and the two tests cover the cases of zero or one high summand. Only unary and binary constraints remain on the upper positions.
+
+
+\newpage
+\heading{4}{A local obstruction at 546}
+Call a six-colouring \emph{valid} if its colour classes are sum-free. Join two valid
+colourings of \([539]\) if they differ at one position. Let \(\adm\) be the connected
+component of \(c|_{[539]}\) in this graph.
+
+\lead{Theorem 2.}Every member of \(\adm\) extends to a valid colouring of \([545]\) by
+appending either \(\mathtt{304010}\) or \(\mathtt{304015}\). If \(g\) is any valid six-colouring
+of \([546]\), then for every \(f\in\adm\),
+\[
+ \bigl|\{i\in[539]:g(i)\ne f(i)\}\bigr|\ \geq\ 50 .
+\]
+The inequality still holds after any permutation of the colour names of \(g\).
+
+\emph{Proof.} Start with \(F_a=\{i\leq539:c(i)=a\}\) for \(0\leq a\leq5\), using positive
+indices throughout. Form the forbidden positions and available colours
+\[
+ B(A)=(A+A)\cup(A-A)\cup\{j:2j\in A\},\qquad D_i=\{a:i\notin B(F_a)\}.
+\]
+Since every \(F_a\) stays sum-free, \(a\in D_i\) whenever \(i\in F_a\).
+Simultaneously delete from each \(F_a\) every \(i\) with \(|D_i|>1\), and repeat to stability.
+The sizes of the union decrease from 539 to 452 and then to 443. At stability
+each retained site has its original colour as its only available colour. A first change at any retained site along a path in \(\adm\) would create
+a forbidden sum, difference or double with unchanged sites. Hence the retained sets
+are fixed throughout \(\adm\), and every \(f\in\adm\) satisfies \(f(i)\in D_i\).
+
+For each stated suffix, set \(D_z\) to the singleton containing its digit at \(z\), for
+\(540\leq z\leq545\). Directly checking \(D_x\cap D_{z-x}\cap D_z=\varnothing\) for those
+\(z\) and \(1\leq x\leq\lfloor z/2\rfloor\) proves the extension assertion.
+
+Suppose \(g(546)=a\). Each \(x\in P_a=\{x\in F_a:x\leq273,\ 546-x\in F_a\}\) forces
+a change at \(x\) or \(546-x\), since their sum is 546. The pairs are disjoint. For each \(x\) in the subset
+\(Q_a\) below, choose one changed endpoint \(t\) and its new colour \(d\ne a\).
+\begin{center}
+\small\renewcommand{\arraystretch}{1.09}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}crrlrr@{}}
+\toprule
+\(a\)&\(|F_a|\)&\(|P_a|\)&\(Q_a\)&Extra changes&Total\\
+\midrule
+0&90&42&\(61\)&16&58\\
+1&71&35&\(34,38\)&17&52\\
+2&59&29&\(16,18,48,54,98\)&21&\textbf{50}\\
+3&68&33&\(93,175,226,272\)&17&\textbf{50}\\
+4&65&32&\(57,97,145,163\)&18&\textbf{50}\\
+5&90&43&\(133\)&19&62\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For example, if \(g(546)=2\), the 29 disjoint pairs in \(P_2\) already require 29
+changes. To improve this bound we use five of those pairs, allowing either endpoint
+to change to any of the five other colours.
+
+For each proposed \((t,d)\), list all \(u\leq v\) in \(F_d\) with \(u+v=t\) or \(v-u=t\).
+At least one endpoint of each listed pair must change. Indeed, keeping both in colour \(d\) would give a monochromatic sum. Both endpoints lie outside \(F_a\).
+Pool the lists, sort lexicographically by \((u,v)\), and keep a pair if neither endpoint
+has yet been used. A double uses one site. This gives disjoint additional changes.
+
+The penultimate column gives the minimum number kept over \(10^{|Q_a|}\) choices
+per row. The six rows require \(120\,120\) cases in all, reproduced by \code{Distance.py}.
+Every actual \(g\) supplies such choices, so allowing infeasible ones still gives a
+lower bound. The smallest total is 50. Relabelling \(g\) preserves validity.\enspace\hfill\(\square\)
+
+
+\newpage
+\heading{5}{Consequences for Ramsey and Schur numbers}
+The multicolour triangle Ramsey number \(R_k(3)\) is the least \(N\) such that every
+\(k\)-colouring of the edges of \(K_N\) contains a monochromatic triangle. Write
+\(\WS(k)\) for the weak Schur number, where only sums with \(x\ne y\) are forbidden.
+
+\lead{Corollary 3.}The partition of Theorem~1 gives \(\boldsymbol{R_6(3)\geq547}\).
+
+\emph{Proof.} Label the vertices of \(K_{546}\) by \(0,\ldots,545\), and give the edge
+\(\{i,j\}\) colour \(c(|i-j|)\). For \(i<j<k\), the three edge lengths satisfy
+\[
+                    (j-i)+(k-j)=k-i.
+\]
+A monochromatic triangle would contradict Theorem~1, even if \(j-i=k-j\).
+This is the classical difference construction~\cite{fs}.\hfill\(\square\)
+
+\lead{Corollary 4.}Theorem~1 implies the eight lower bounds shown in Table~2.
+
+\figcap{Table 2.}{Using the same six-colour partition in known constructions. The comparison
+column gives the bounds listed by Leaps in Bounds before the submission of the new
+certificates on 12 December 2026~\cite{lib}.}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrll@{}}
+\toprule
+Quantity & Previous & New bound & Computation & Construction\\
+\midrule
+\(S(11)\) & \(204\,588\)&\(\mathbf{207\,248}\)&\(380\cdot545+148\) & \cite{ageron}, Table 7\\
+\(S(12)\) & \(675\,788\)&\(\mathbf{677\,426}\)&\(1\,242\cdot545+536\)&\cite{mas}, Thm.\ 3.7\\
+\(S(13)\) & \(2\,221\,248\)&\(\mathbf{2\,233\,525}\)&\(4\,095\cdot545+1\,750\)&\cite{mas}, Thm.\ 3.5\\
+\midrule
+\(\WS(7)\) & \(2\,154\)&\(\mathbf{2\,182}\)&\(4\cdot545+2\)&Rowley~\cite{row}\\
+\(\WS(10)\) & \(75\,993\)&\(\mathbf{76\,336}\)&\(140\cdot545+36\)&\cite{mas}, Thm.\ 3.10\\
+\(\WS(12)\) & \(818\,354\)&\(\mathbf{828\,994}\)&\(4\cdot207\,248+2\)&Rowley~\cite{row}\\
+\(\WS(13)\) & \(2\,703\,154\)&\(\mathbf{2\,709\,706}\)&\(4\cdot677\,426+2\)&Rowley~\cite{row}\\
+\(\WS(14)\) & \(8\,884\,994\)&\(\mathbf{8\,934\,102}\)&\(4\cdot2\,233\,525+2\)&Rowley~\cite{row}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\emph{Proof.} For an input partition of \([n]\) into \(k\) sum-free classes, the three
+ordinary templates in Table~2 use \(k+5,k+6,k+7\) colours respectively. Apply
+them to \(k=6\) and \(n=545\). The weak constructions give lengths \(4n+2\)
+in \(k+1\) colours and \(140n+36\) in \(k+4\) colours. Applying the first also to
+the three ordinary outputs gives the last three rows.\hfill\(\square\)
+
+\lead{The width-four construction.}For example, the weak bound \(4n+2\) can be read
+off directly. Give positions \(1,2,6,10,\ldots,4n+2\) one new colour. For each
+\(i\in[n]\), colour \(4i-1,4i,4i+1\) with the input colour at \(i\). The only sum within
+the new class is \(1+1=2\), permitted in the weak problem. If a sum stays within
+an old class, write it as \((4i+s)+(4j+t)=4k+u\), with \(s,t,u\in\{-1,0,1\}\).
+Since \(|s+t-u|\leq 3\), it follows that \(i+j=k\), contradicting the input partition.
+
+\lead{An independent arithmetic check.}For a colour class \(A\subseteq[n]\), set
+\(B=2^{24}\) and form the integer \(P_A=\sum_{x\in A}B^x\). The coefficient at
+\(B^z\) in \(P_A^2\) counts ordered pairs in \(A^2\) with sum \(z\). It is at most
+\(n<B\) in every row, so no carries occur. At positions \(z\in A\), the required
+digits are zero in the ordinary case and at most one in the weak case. Indeed,
+a pair of distinct summands contributes twice, whereas at most one diagonal pair
+can contribute. The supplied words pass this test for every colour class.
+
+The supplement supplies the five templates and all eight expanded colourings.
+\newpage
+\heading{6}{Reproducibility}
+\lead{A direct check of Table 1.}Save its digit groups, without the row indices, in
+\code{S6-545.txt}. The following complete Python 3 program uses only the standard
+library. It prints \code{74256 272 0}, giving the number of pairs, the number of
+equal pairs and the number of violations, respectively.
+
+\begingroup
+\setlength{\fboxsep}{8pt}
+\begin{lrbox}{\program}
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\small
+\begin{verbatim}
+from pathlib import Path
+w = ''.join(Path('S6-545.txt').read_text().split())
+if len(w) != 545 or set(w) != set('012345'):
+    raise ValueError('Invalid colouring')
+c = ' ' + w
+pairs = doubles = bad = 0
+for z in range(2, 546):
+    for x in range(1, z//2 + 1):
+        pairs += 1
+        doubles += (2*x == z)
+        bad += (c[x] == c[z-x] == c[z])
+print(pairs, doubles, bad)
+\end{verbatim}
+\end{minipage}
+\end{lrbox}
+\colorbox{pale}{\usebox{\program}}
+\endgroup
+
+\lead{Identity of the word.}The SHA-256 digest of the 545 ASCII digits without whitespace is
+\par{\small\ttfamily 71267cc6cd7dc2faa3fb641ea6339fa4936ad3c8876781df8dbe5e9586da4725\par}
+
+\lead{Scope of the checks.}In Lean 4.36.0, \code{Schur545.lean} proves Theorem~1 and
+Corollary~3, and \code{Nine.lean} proves the base case and the eight bounds of
+Corollary~4. Both are self-contained. The finite calculations for Theorem~2 are
+separate Python checks in \code{Distance.py}. The reflection and search data are checked
+in \code{Reflection.py}. The scripts \code{Templates.py} and \code{Convolution.py} separately
+reconstruct and verify the eight derived colourings. The ten numerical certificates
+were submitted for independent
+verification in \href{https://github.com/daniel-munro/leaps-in-bounds/pull/488}{Leaps in Bounds contribution \#488}.
+
+\lead{Data access.}The complete supplement accompanies the preprint at
+\href{https://github.com/Hephaestus-Zero/schur-545/releases/tag/v1}{github.com/Hephaestus-Zero/schur-545, version~1}.
+The file \code{anc/SHA256SUMS} covers the verification files, including line endings.
+
+\begingroup
+\small
+\renewcommand{\refname}{\color{accent}\sffamily\large References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.7pt}
+\setlength{\parskip}{0pt}
+\bibitem{heule} M.\ J.\ H.\ Heule. Schur number five.
+\paper{arXiv 1711.08076}{https://arxiv.org/abs/1711.08076} (2017).
+\bibitem{fs} H.\ Fredricksen and M.\ M.\ Sweet.
+\paper{Symmetric sum-free partitions and lower bounds for Schur numbers}{https://doi.org/10.37236/1510}.
+\emph{Electronic Journal of Combinatorics} \textbf{7} (2000), R32.
+\bibitem{czl} Z.\ Chen, L.\ Zhu and F.\ Long.
+A new lower bound for the sixth Schur number, \(S(6)\geq537\).
+\paper{arXiv 2610.31362}{https://arxiv.org/abs/2610.31362} (2026).
+\bibitem{mck} A.\ McKenna. The sixth Schur number is at least 538.
+\paper{Zenodo, 10.5281/zenodo.23937655}{https://doi.org/10.5281/zenodo.23937655} (2026).
+\bibitem{lib} Leaps in Bounds. \paper{Schur numbers}{https://leapsinbounds.org/constants/schur-6/},
+\paper{weak Schur numbers}{https://leapsinbounds.org/constants/weak-schur-7/} and
+\paper{multicolour triangle Ramsey numbers}{https://leapsinbounds.org/constants/multicolor-ramsey-triangle-6/}.
+\paper{Comparison snapshot, commit 23affb4}{https://github.com/daniel-munro/leaps-in-bounds/tree/23affb42e8931919f3fd8fb55c8f5c6eae10157e}, accessed 12 December 2026.
+\bibitem{ageron} R.\ Ageron, P.\ Casteras, T.\ Pellerin, Y.\ Portella, A.\ Rimmel and J.\ Tomasik.
+New lower bounds for Schur and weak Schur numbers.
+\paper{arXiv 2112.03175}{https://arxiv.org/abs/2112.03175} (2021).
+\bibitem{mas} L.\ Masbatin. Schur and weak Schur numbers, state of the art, ten new lower bounds, five new templates, and new upper bounds on both, with \(\WS(k)\leq 2\lfloor k!e\rfloor-2\).
+\paper{Zenodo, 10.5281/zenodo.24688855}{https://doi.org/10.5281/zenodo.24688855} (2026).
+\bibitem{row} F.\ Rowley. New lower bounds for weak Schur partitions.
+\paper{arXiv 2011.11292}{https://arxiv.org/abs/2011.11292} (2020).
+\end{thebibliography}
+\endgroup
+\end{document}

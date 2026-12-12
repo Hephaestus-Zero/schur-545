@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and specify the version of the certificates you used."
+type: dataset
+title: "Verification data for a six-colour Schur partition of the first 545 positive integers"
+authors:
+  - family-names: "Eşer"
+    given-names: "Onur"
+version: "1"
+date-released: 2026-12-12
+url: "https://github.com/Hephaestus-Zero/schur-545/releases/tag/v1"
+preferred-citation:
+  type: unpublished
+  title: "A six-colour Schur partition of {1, …, 545}"
+  authors:
+    - family-names: "Eşer"
+      given-names: "Onur"
+  year: 2026
+  month: 12
+  url: "https://github.com/Hephaestus-Zero/schur-545/releases/tag/v1"
+  notes: "Preprint, version 1"
