@@ -1,0 +1,49 @@
+name: Verify Certificates
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-certificates:
+    name: SHA-256 & Python certificates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify immutable v1 supplement digests (anc/SHA256SUMS)
+        working-directory: anc
+        run: sha256sum -c SHA256SUMS
+      - name: Verify S(6) >= 545, one-square check, Lean/graph6 cross-check, reflection, distance-50 & templates
+        working-directory: anc
+        run: |
+          python3 -B Verify545.py
+          python3 -B Square545.py
+          python3 -B CrossCheck.py
+          python3 -B Reflection.py
+          python3 -B Distance.py
+          python3 -B Templates.py
+
+  verify-lean:
+    name: Lean 4.36.0 standalone proofs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Schur545.lean and Nine.lean
+        working-directory: anc
+        run: |
+          lean --version
+          lean -j1 Schur545.lean
+          lean -j1 Nine.lean
